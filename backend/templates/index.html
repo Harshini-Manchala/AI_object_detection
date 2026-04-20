@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Surveillance System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: #eaeaea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+        h1 {
+            color: #00d9ff;
+            margin-bottom: 1rem;
+        }
+        .video-feed {
+            border: 2px solid #00d9ff;
+            border-radius: 8px;
+            max-width: 100%;
+        }
+        .controls {
+            margin-top: 1rem;
+        }
+        button {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            margin: 0 0.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .start {
+            background-color: #4caf50;
+            color: white;
+        }
+        .stop {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Smart Surveillance System</h1>
+        <img src="{{ url_for('video') }}" class="video-feed" alt="Video Feed">
+        <div class="controls">
+            <button class="start" onclick="startCamera()">Start</button>
+            <button class="stop" onclick="stopCamera()">Stop</button>
+        </div>
+    </div>
+    <script>
+        async function startCamera() {
+            await fetch('/start', { method: 'POST' });
+        }
+        async function stopCamera() {
+            await fetch('/stop', { method: 'POST' });
+        }
+        window.onload = startCamera;
+    </script>
+</body>
+</html>
